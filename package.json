@@ -1,0 +1,41 @@
+{
+  "name": "vibe_check",
+  "version": "1.0.0",
+  "description": "A simple REST API for a real-time polling system where users can create polls and cast votes.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "setup-db": "node src/database.js",
+    "test": "jest --verbose"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PRADEEP930/Vibe_Check.git"
+  },
+  "keywords": [
+    "polling",
+    "api",
+    "real-time",
+    "voting"
+  ],
+  "author": "Pradeep Yogesh Yadav",
+  "license": "MIT",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/PRADEEP930/Vibe_Check/issues"
+  },
+  "homepage": "https://github.com/PRADEEP930/Vibe_Check#readme",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "joi": "^18.0.2",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "jest": "^30.2.0",
+    "nodemon": "^3.1.11",
+    "supertest": "^7.2.2"
+  }
+}
