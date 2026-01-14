@@ -180,3 +180,22 @@ curl -X POST http://localhost:3000/polls/1/vote \
 - 404 Not Found: Poll or option not found
 
 - 409 Conflict: User has already voted in this poll
+
+### How "One Vote Per User" Logic is Handled
+Database-Level Constraint
+The votes table has a unique constraint on the combination of poll_id and user_id:
+
+sql
+UNIQUE(poll_id, user_id)
+This ensures at the database level that the same user cannot vote multiple times in the same poll.
+
+## Application Logic
+Before Insertion Check: When a vote is cast, the application first checks if a vote already exists for that user in the specified poll.
+
+Atomic Update: If no existing vote is found, the application performs two operations in a transaction:
+
+Insert the new vote record
+
+Increment the vote count for the selected option
+
+Error Handling: If the unique constraint is violated (due to race conditions), the database will throw an error, which is caught and returns a 409 Conflict response.
